@@ -20,11 +20,12 @@ convergence_options:
 
 initialization_options:
   initial_training: 5
-  type_initialization: 3
+  type_initialization: 1
   read_initial_training_from_csv: false
   initialization_fun: null
   ensure_within_bounds: false
   expand_bounds: true
+  training_sample_bias: null
 
 acquisition_options:
   type: noisy_logei_mc

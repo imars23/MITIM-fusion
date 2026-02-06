@@ -1202,16 +1202,17 @@ class MITIM_BO:
                             [i for i in self.optimization_options["problem_options"]["dvs_base"]]
                         )
                     else:
+                        self.training_bias = self.optimization_options['initialization_options']['training_sample_bias']
                         self.train_X = SAMPLINGtools.LHS(
                             self.initial_training,
                             self.boundsInitialization,
                             seed=self.seed,
+                            bias = self.training_bias
                         )
                         self.train_X = self.train_X.cpu().numpy().astype("float")
-
+                        print('Test')
                         # if (self.optimization_options['problem_options']['dvs_base'] is not None):
                         # 	self.train_X = np.append(np.atleast_2d([i for i in self.optimization_options['problem_options']['dvs_base']]),self.train_X,axis=0)
-
                 elif self.type_initialization == 2:
                     raise Exception("Option not implemented yet")
                 elif self.type_initialization == 3:
